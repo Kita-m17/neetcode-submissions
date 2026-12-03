@@ -1,0 +1,28 @@
+class Solution {
+    public List<List<String>> groupAnagrams(String[] strs) {
+        List<List<String>> anagrams = new ArrayList<>();
+        Map<Map<Character, Integer>, List<String>> list = new HashMap<>();
+
+        for(int i = 0; i<strs.length; i++){
+            Map<Character, Integer> ana = getAnagrams(strs[i]);
+            List<String> l = list.getOrDefault(ana, new ArrayList<>());
+            l.add(strs[i]);
+            list.put(ana, l);
+        }
+
+        for(List<String> a: list.values()){
+            anagrams.add(a);
+        }
+
+        return anagrams;
+    }
+
+    public Map<Character, Integer> getAnagrams(String s){
+        Map<Character, Integer> map = new HashMap<>();
+        for(int i = 0; i<s.length(); i++){
+            map.put(s.charAt(i), map.getOrDefault(s.charAt(i), 0) + 1);
+        }
+
+        return map;
+    }
+}
